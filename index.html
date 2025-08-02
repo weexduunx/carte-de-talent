@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carte de Talent - Idrissa Ndiouck</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .talent-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            max-width: 900px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .talent-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            border-radius: 50%;
+            z-index: 0;
+        }
+        
+        .content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: white;
+            font-weight: 700;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+        
+        .name {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .title {
+            font-size: 1.2em;
+            color: #718096;
+            font-weight: 400;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .skills-section {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(118, 75, 162, 0.05));
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+        }
+        
+        .skills-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 15px;
+            padding: 2px;
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: subtract;
+            z-index: -1;
+        }
+        
+        .skills-title {
+            font-size: 1.4em;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .skills-title::before {
+            content: '⚡';
+            font-size: 1.2em;
+        }
+        
+        .soft-skills .skills-title::before { content: '🧠'; }
+        
+        .skill-item {
+            background: white;
+            padding: 12px 15px;
+            margin: 8px 0;
+            border-radius: 10px;
+            font-size: 0.9em;
+            color: #4a5568;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid;
+            border-image: linear-gradient(135deg, #667eea, #764ba2) 1;
+        }
+        
+        .motivation-section {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .motivation-title {
+            font-size: 1.4em;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .motivation-text {
+            font-size: 1.1em;
+            line-height: 1.6;
+            opacity: 0.95;
+        }
+        
+        .personality-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .mbti-card {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .mbti-type {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+        
+        .mbti-name {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .trait {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 8px 0;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(102, 126, 234, 0.1);
+        }
+        
+        .trait:last-child {
+            border-bottom: none;
+        }
+        
+        .trait-name {
+            font-weight: 500;
+            color: #4a5568;
+        }
+        
+        .trait-value {
+            font-weight: 600;
+            color: #667eea;
+        }
+        
+        .highlight {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 600;
+        }
+        
+        .decorative-element {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            border-radius: 50%;
+        }
+        
+        .element-1 { top: 20px; right: 20px; }
+        .element-2 { bottom: 20px; left: 20px; transform: scale(0.7); }
+        .element-3 { top: 50%; right: 50px; transform: translateY(-50%) scale(0.5); }
+        
+        @media (max-width: 768px) {
+            .skills-grid,
+            .personality-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .talent-card {
+                padding: 25px;
+            }
+            
+            .name {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="talent-card">
+        <div class="decorative-element element-1"></div>
+        <div class="decorative-element element-2"></div>
+        <div class="decorative-element element-3"></div>
+        
+        <div class="content">
+            <div class="header">
+                <div class="avatar">IN</div>
+                <h1 class="name">IDRISSA NDIOUCK</h1>
+                <p class="title">Développeur Full-Stack & Architecte Logiciel</p>
+            </div>
+            
+            <div class="skills-grid">
+                <div class="skills-section hard-skills">
+                    <h3 class="skills-title">HARD SKILLS</h3>
+                    <div class="skill-item">Développement web & mobile (Laravel, React Native)</div>
+                    <div class="skill-item">Conception logicielle & Microservices</div>
+                    <div class="skill-item">API & Intégrations complexes</div>
+                    <div class="skill-item">Administration systèmes & BDD</div>
+                    <div class="skill-item">Mentorat & Formation technique</div>
+                    <div class="skill-item">Architecture scalable & Théorème CAP</div>
+                </div>
+                
+                <div class="skills-section soft-skills">
+                    <h3 class="skills-title">SOFT SKILLS</h3>
+                    <div class="skill-item">Résolution de problèmes <span class="highlight">(87/100)</span></div>
+                    <div class="skill-item">Gestion du temps <span class="highlight">(90/100)</span></div>
+                    <div class="skill-item">Empathie <span class="highlight">(90/100)</span></div>
+                    <div class="skill-item">Créativité <span class="highlight">(80/100)</span></div>
+                    <div class="skill-item">Esprit critique <span class="highlight">(77/100)</span></div>
+                    <div class="skill-item">Intelligence émotionnelle <span class="highlight">(70/100)</span></div>
+                </div>
+            </div>
+            
+            <div class="motivation-section">
+                <h3 class="motivation-title">💡 MOTIVATION</h3>
+                <p class="motivation-text">
+                    Développeur passionné qui excelle dans la création de solutions techniques innovantes, 
+                    alliant expertise technique approfondie et vision architecturale pour résoudre des défis complexes 
+                    tout en accompagnant les équipes vers l'excellence.
+                </p>
+            </div>
+            
+            <div class="personality-section">
+                <div class="mbti-card">
+                    <div class="mbti-type">INFJ-T</div>
+                    <div class="mbti-name">L'AVOCAT</div>
+                    <div class="trait">
+                        <span class="trait-name">Introverti</span>
+                        <span class="trait-value">57%</span>
+                    </div>
+                    <div class="trait">
+                        <span class="trait-name">Intuitif</span>
+                        <span class="trait-value">71%</span>
+                    </div>
+                    <div class="trait">
+                        <span class="trait-name">Sensible</span>
+                        <span class="trait-value">53%</span>
+                    </div>
+                    <div class="trait">
+                        <span class="trait-name">Organisé</span>
+                        <span class="trait-value">68%</span>
+                    </div>
+                    <div class="trait">
+                        <span class="trait-name">Agité</span>
+                        <span class="trait-value">69%</span>
+                    </div>
+                </div>
+                
+                <div class="qualities">
+                    <h3 class="skills-title">🎯 QUALITÉS DISTINCTIVES</h3>
+                    <div class="skill-item">Visionnaire technique avec sens pratique</div>
+                    <div class="skill-item">Excellence en résolution de problèmes complexes</div>
+                    <div class="skill-item">Capacité d'adaptation aux environnements hétérogènes</div>
+                    <div class="skill-item">Leadership technique par l'exemple</div>
+                    <div class="skill-item">Mentorat naturel et pédagogie efficace</div>
+                    <div class="skill-item">Approche systémique et architecturale</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
